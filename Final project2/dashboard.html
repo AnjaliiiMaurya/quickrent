@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Welcome, <span id="username"></span>!!</h1>
+        <div style="margin: 20px 0;">
+            <button id="bookNowButton" style="background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">Book Now</button>
+            <button id="logoutButton" style="background: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
+        </div>
+
+        
+        <table>
+            <caption>User Details</caption>
+            <tr><th>Email</th><td id="email"></td></tr>
+        </table>
+
+        <table>
+            <caption>Booking Details</caption>
+            <thead>
+                <tr>
+                    <th>Car Model</th>
+                    <th>Pickup Date</th>
+                    <th>Drop-off Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="booking-details"></tbody>
+        </table>
+
+        <table>
+            <caption>Payment Details</caption>
+            <tr><th>Aadhar Number</th><td id="aadharNumber"></td></tr>
+            <tr><th>Driving License</th><td id="drivingLicense"></td></tr>
+            <tr><th>Total Amount Paid </th><td id="amount"></td></tr>
+            <tr><th>Aadhar Image</th><td><img id="aadharImage" src="" alt="Aadhar Image" width="200"></td></tr>
+            <tr><th>License Image</th><td><img id="licenseImage" src="" alt="License Image" width="200"></td></tr>
+        </table>
+    </div>
+<script>
+
+document.addEventListener("DOMContentLoaded", async function() { 
+    const userId = localStorage.getItem("userId");
+    const username = localStorage.getItem("username");
+
+    if (!userId || !username) {
+        alert("Please log in first.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("username").textContent = username;
+
+    try {
+        const response = await fetch(`/dashboard/${userId}`);
+        const data = await response.json();
+
+        console.log(data); // Log the full data object to check if payments are included
+
+        // ✅ Display email
+        document.getElementById("email").textContent = data.email || "Not Available";
+
+        // ✅ Display payment details
+        document.getElementById("aadharNumber").textContent = data.payments.aadharNumber || "N/A";
+        document.getElementById("drivingLicense").textContent = data.payments.drivingLicense || "N/A";
+        document.getElementById("amount").textContent = `₹${data.payments.amount || "0"}`;
+
+        // ✅ Display images
+        if (data.payments.aadharUpload) {
+            document.getElementById("aadharImage").src = `/uploads/${data.payments.aadharUpload}`;
+        }
+        if (data.payments.drivingLicenseUpload) {
+            document.getElementById("licenseImage").src = `/uploads/${data.payments.drivingLicenseUpload}`;
+        }
+
+        // ✅ Display Booking Details
+        const bookingTable = document.getElementById("booking-details");
+        bookingTable.innerHTML = ""; // Clear previous entries
+        if (data.bookings.length > 0) {
+            data.bookings.forEach(booking => {
+                const row = `<tr>
+                    <td>${booking.carModel}</td>
+                    <td>${booking.pickupDate}</td>
+                    <td>${booking.dropoffDate}</td>
+                    <td>${booking.status}</td>
+                </tr>`;
+                bookingTable.innerHTML += row;
+            });
+        } else {
+            bookingTable.innerHTML = "<tr><td colspan='4'>No bookings found</td></tr>";
+        }
+
+    } catch (error) {
+        console.error("Error fetching dashboard data:", error);
+    }
+});
+
+// ✅ Book Now button
+document.getElementById("bookNowButton").addEventListener("click", function() {
+    window.location.href = "booking.html";
+});
+
+// ✅ Logout button functionality
+document.getElementById("logoutButton").addEventListener("click", function() {
+    localStorage.removeItem("userId");
+    localStorage.removeItem("username");
+    localStorage.removeItem("email");
+    localStorage.removeItem("userPassword");
+    window.location.href = "login.html";
+});
+
+</script>
+<script src="./js/chatbot.js"></script>
+</body>
+</html>

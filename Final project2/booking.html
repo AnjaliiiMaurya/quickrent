@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Booking</title>
+    <link rel="stylesheet" href="booking.css"> <!-- Link to CSS file -->
+    <style>
+        .language-toggle {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        .language-toggle:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <header class="header-content">
+            <a href="index.html" class="logo">
+                <img src="./images/comp logo.png" alt="logo image" class="logo-image">
+                <span class="logo-text">QuickRent</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
+            </nav>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
+        </header>
+    </div>
+
+    <section class="booking-section">
+        <h2 class="booking-title" data-i18n="booking_title">Book Your Car Rental</h2>
+
+        <form id="bookingForm" class="booking-form">
+            <div class="form-group">
+                <label for="fullName" data-i18n="booking_full_name">Full Name</label>
+                <input type="text" id="fullName" name="fullName" data-i18n="booking_full_name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" data-i18n="booking_email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone" data-i18n="booking_phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pickup" data-i18n="booking_pickup">Pick-Up Location</label>
+                <input type="text" id="pickup" name="pickup" placeholder="Enter pickup location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pickupDate" data-i18n="booking_pickup_date">Pick-Up Date</label>
+                <input type="date" id="pickupDate" name="pickupDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dropoff" data-i18n="booking_dropoff">Drop-Off Location</label>
+                <input type="text" id="dropoff" name="dropoff" placeholder="Enter drop-off location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dropoffDate" data-i18n="booking_dropoff_date">Drop-Off Date</label>
+                <input type="date" id="dropoffDate" name="dropoffDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="carType" data-i18n="booking_car_type">Select Car Category</label>
+                <select id="carType" name="carType" required>
+                    <option value="" disabled selected>Select a car</option>
+                    <option value="economy">Economy</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="suv">SUV</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="electric">Electric</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="carModel" data-i18n="booking_car_model">Select Car Model</label>
+                <select id="carModel" name="carModel" required>
+                    <option value="" disabled selected>Select a car</option>
+                    <option value="suv">Mahindra XUV700 (SUVs & Crossovers)</option>
+                    <option value="suv">Tata Harrier (SUVs & Crossovers)</option>
+                    <option value="suv">Hyundai Creta (SUVs & Crossovers)</option>
+                    <option value="suv">Kia Seltos (SUVs & Crossovers)</option>
+                    <option value="suv">Toyota Fortuner (SUVs & Crossovers)</option>
+                    <option value="electric">MG Hector (SUVs & Crossovers)</option>
+                    <option value="economy">Maruti Suzuki Dzire(Sedan)</option>
+                    <option value="sedan">Honda Amaze(Sedan)</option>
+                    <option value="suv">Hyundai Verna(Sedan)</option>
+                    <option value="luxury">Toyota Yaris(Sedan)</option>
+                    <option value="electric">Honda City(Sedan)</option>
+                    <option value="electric">Mercedes-Benz E-Class(Luxury)</option>
+                    <option value="economy">Audi A6(Luxury)</option>
+                    <option value="sedan">BMW 5 Series (Luxury)</option>
+                    <option value="suv">Jaguar XF (Luxury)</option>
+                    <option value="luxury">Volvo S90 (Luxury)</option>
+                    <option value="electric">Lexus ES 300h (Luxury)</option>
+                    <option value="electric">Toyota Innova Crysta(MPV)</option>
+                    <option value="economy">Maruti Suzuki Ertiga(MPV)</option>
+                    <option value="sedan">Kia Carens(MPV)</option>
+                    <option value="suv">Mahindra Marazzo(MPV)</option>
+                    <option value="luxury">Renault Triber(MPV)</option>
+                    <option value="electric">Hyundai Alcazar(MPV)</option>
+                    <option value="electric">Maruti Suzuki Ertiga(MPV)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="totalPrice" data-i18n="booking_total_price">Total Price (₹)</label>
+                <input type="number" id="totalPrice" name="totalPrice" min="0" step="0.01" placeholder="Enter total booking price" required>
+            </div>
+
+            <div>
+                <button type="submit" class="booking-button" data-i18n="booking_confirm">Confirm Booking</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Razorpay Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <!-- Multi-Language Support -->
+    <script src="./js/language.js"></script>
+    
+    <!-- AI Chatbot -->
+    <script src="./js/chatbot.js"></script>
+    
+    <!-- Payment Handler -->
+    <script src="./js/payment.js"></script>
+
+    <script>
+        document.getElementById("bookingForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const userId = localStorage.getItem('userId');
+            if (!userId) {
+                alert('Please log in first to make a booking');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Call the payment handler
+            confirmBookingWithPayment();
+        });
+    </script>
+    
+</body>
+</html>

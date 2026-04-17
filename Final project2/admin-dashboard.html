@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="admin-container">
+        <h2>Welcome, Admin!</h2>
+        
+        <button onclick="logout()" class="logout-btn">Logout</button>
+
+        <!-- Users List -->
+        <h3>Users List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="userList">
+                <tr><td colspan="2">Loading users...</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Bookings List -->
+        <h3>All Bookings</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Car Model</th>
+                    <th>Pickup</th>
+                    <th>Dropoff</th>
+                    <th>Payment Status</th>
+                </tr>
+            </thead>
+            <tbody id="bookingList">
+                <tr><td colspan="6">Loading bookings...</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Payments List -->
+        <h3>All Payments</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Aadhar Number</th>
+                    <th>Aadhar Image</th>
+                    <th>License Number</th>
+                    <th>License Image</th>
+                    <th>Total Amount Paid</th>
+                </tr>
+            </thead>
+            <tbody id="paymentList">
+                <tr><td colspan="6">Loading payments...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadAdminDashboard() {
+            const admin = localStorage.getItem("admin");
+
+            if (!admin) {
+                alert("Please log in as an admin.");
+                window.location.href = "admin-login.html";
+                return;
+            }
+
+            try {
+                const [usersResponse, bookingsResponse, paymentsResponse] = await Promise.all([
+                    fetch("/admin/users"),
+                    fetch("/admin/bookings"),
+                    fetch("/admin/payments")
+                ]);
+
+                if (!usersResponse.ok || !bookingsResponse.ok || !paymentsResponse.ok) {
+                    throw new Error("Failed to fetch data");
+                }
+
+                const users = await usersResponse.json();
+                const bookings = await bookingsResponse.json();
+                const payments = await paymentsResponse.json();
+
+                // Populate Users List
+                const userList = document.getElementById("userList");
+                userList.innerHTML = users.length > 0 ? users.map(user => `
+                    <tr><td>${user.username}</td><td>${user.email}</td></tr>
+                `).join("") : `<tr><td colspan="2">No users found.</td></tr>`;
+
+                // Populate Bookings List
+                const bookingList = document.getElementById("bookingList");
+                bookingList.innerHTML = bookings.length > 0 ? bookings.map(booking => `
+                    <tr>
+                        <td>${booking.fullName}</td>
+                        <td>${booking.email}</td>
+                        <td>${booking.carModel}</td>
+                        <td>${booking.pickup}</td>
+                        <td>${booking.dropoff}</td>
+                        <td>${booking.status === "Confirmed" ? "Confirmed ✅" : "Pending ❌"}</td>
+                    </tr>
+                `).join("") : `<tr><td colspan="6">No bookings found.</td></tr>`;
+
+                // Populate Payments List (Only Confirmed Payments)
+                const paymentList = document.getElementById("paymentList");
+                paymentList.innerHTML = payments.length > 0 ? payments.map(payment => `
+                    <tr>
+                        <td>${payment.email}</td>
+                        <td>${payment.aadharNumber}</td>
+                        <td>
+                            <img src="/uploads/${payment.aadharUpload}" alt="Aadhar Image" width="100" 
+                                onerror="this.onerror=null; this.src='placeholder.png';">
+                        </td>
+                        <td>${payment.drivingLicense}</td>
+                        <td>
+                            <img src="/uploads/${payment.drivingLicenseUpload}" alt="License Image" width="100" 
+                                onerror="this.onerror=null; this.src='placeholder.png';">
+                        </td>
+                        <td>₹${payment.amount}</td>
+                    </tr>
+                `).join("") : `<tr><td colspan="6">No confirmed payments yet.</td></tr>`;
+
+            } catch (error) {
+                console.error("Error loading admin data:", error);
+                alert("Failed to load admin dashboard.");
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("admin");
+            window.location.href = "admin-login.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", loadAdminDashboard);
+    </script>
+    <script src="./js/chatbot.js"></script>
+</body>
+</html>

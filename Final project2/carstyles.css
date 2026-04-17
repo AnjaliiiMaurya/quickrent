@@ -1,0 +1,234 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;400;500;600;700&display=swap');
+
+
+:root{
+    --primary-color:#6366F1;
+    --accent-color:#3f83f8;
+    --text-color:#333333;
+    --link-color:#2563eb;
+    --background-color:#ffffff;
+    --light-gray:#f0f0f0;
+    --gray:#808080;
+    --dark-gray:#555;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter',sans-serif;
+    text-decoration:none;
+}
+
+body{
+    height: 100vh;
+    text-align: center;
+    background-color: var(--background-color);
+    padding: 0;
+}
+
+.header-content{
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.1rem;
+}
+.logo{
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold ;
+    color:var(--text-color);
+    text-decoration: none;
+    gap: 0.625rem;
+}
+
+.logo-image{
+    height:4.5rem ;
+    width: 5.5rem;
+   
+}
+
+.logo-text{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav{
+    display: none;
+    gap: 1.5rem;
+}
+
+@media screen and (min-width:768px){
+    .nav{
+        display: flex;
+   
+}
+}
+
+
+.nav-link{
+    color: #718096;
+    font-size:1.125rem ;
+    font-weight: 600;
+    transform: color 0.1s;
+}
+
+.nav-link:hover{
+    color: var(--link-color);
+}
+
+.contact-button{
+    display: none;
+    border: none;
+    border-radius: 0.35rem;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+@media screen and (min-width:768px) {
+
+    .contact-button{
+        display: block;
+}
+}  
+
+
+.contact-button:hover{
+    background-color: #5254f8;
+
+}
+
+.menu-button{
+    display: none;
+    border: none;
+    border-radius: o.375rem;
+    background-color: var(--background-color);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+
+}
+
+@media screen and (max-width:768px) {
+    .menu-button{
+        display: block;
+        
+    }
+    
+}
+.menu-icon{
+   
+    height: 1.5rem;
+    width: 1.5rem;
+}
+
+/* Feature Section */
+.feature-container {
+    background-color: var(--light-gray);
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.feature-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.main-title {
+    font-size: 1.9rem;
+    color:rgb(129, 30, 30);
+}
+
+.main-description {
+    padding: 1rem;
+    font-size: 1rem;
+    color: var(--gray);
+}
+
+/* Grid Layout */
+.feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Two equal columns */
+        gap: 2rem; /* Spacing between the cards */
+        justify-content: center; /* Centers the grid */
+        align-items: center;
+        max-width: 1200px; /* Adjust based on your layout */
+        margin: 0 auto; /* Centers the grid container */
+        padding: 2rem; /* Adds spacing around */
+    }
+  
+
+/* Feature Card */
+.feature-card {
+    position: relative;
+    width: 600px;
+    height: 400px; /* Fixed height */
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--light-gray);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--primary-color);
+}
+
+/* Image Styling */
+.feature-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Keeps aspect ratio */
+    z-index: 0;
+}
+
+/* Text Overlay */
+.feature-info {
+    position: absolute;
+    bottom: 20px;
+    z-index: 1;
+    color: white;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3); /* Dark overlay for readability */
+    border-radius: 0.5rem;
+    width: 80%;
+    text-align: center;
+}
+
+/* Feature Text */
+.feature-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+}
+
+.feature-description {
+    font-size: 1rem;
+    color: white;
+    
+}
+
+/* Responsive: Stack cards in 1 column on small screens */
+@media screen and (max-width: 770px) {
+    .feature-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}

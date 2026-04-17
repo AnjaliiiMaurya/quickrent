@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickRent - Your Trusted Car Rental</title>
+    <link rel="icon" href="./images/comp logo.png" type="image/png"> <!-- Favicon -->
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <link rel="stylesheet" href="styles.css"> <!-- Link to custom CSS -->
+</head>
+<body>
+     <div class="header">
+        <header class="header-content">
+            <a href="index.html" class="logo">
+                <img src="./images/comp logo.png" alt="logo image" class="logo-image">
+                <span class="logo-text">QuickRent</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin Dashboard</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
+            </nav>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
+            <button type="button" class="menu-button">
+                <img src="./images/menu icon.jpg" alt="menu-button" class="menu-icon">
+
+               
+             </button>
+           
+        </header>
+     </div>
+
+<div class="content">
+    <section class="main-section">
+        <div class="content-left">
+            <p class="section-label" data-i18n="home_label">Adventure Awaits-Rent & Explore!
+            </p>
+            <h2 class="section-title" data-i18n="home_title">Explore the World with our car rentals!</h2>
+            <p class="section-description" data-i18n="home_desc">Welcome to QuickRent, your trusted car rental partner for a smooth and hassle-free journey. Whether you're traveling for business or leisure, we offer a wide range of reliable vehicles to match your needs. Enjoy a seamless booking process, competitive pricing, and top-notch service for a stress-free ride. With QuickRent, your perfect car is just a click away.</p>
+                <div class="button-group">
+                <a href="booking.html" class="book-button" data-i18n="booking_confirm">Book Now</a>
+                <a href="cars.html" class="explore-button" data-i18n="cars_explore">Explore Fleet</a>
+            </div>
+        </div>
+        <div class="content-right">
+            <div class="swiper-slide">
+                <video autoplay loop muted playsinline class="slider-video">
+                    <source src="./images/bg video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+    </div>
+    </section>
+</div>
+<div class="company-container">
+    <h2 class="company-title" data-i18n="company_title">Driven by Trust, Preferred by Travelers</h2>
+    <div class="company-grid">
+    <div class="company-logo">
+        <img src="./images/avis rental car.png" alt="avis" class="png-img">
+        <span class="logo-txt">Avis</span>
+    </div>
+    <div class="company-logo">
+        <img src="./images/hertz.png" alt="hertz" class="png-img">
+        <span class="logo-txt">Hertz</span>
+    </div>
+    <div class="company-logo">
+        <img src="./images/national.png" alt="national" class="png-img">
+        <span class="logo-txt">National Car Rental</span>
+    </div>
+    <div class="company-logo">
+        <img src="./images/zipcar.png" alt="zipcar" class="png-img">
+        <span class="logo-txt">Zipcar</span>
+    </div>
+</div>
+</div>
+<div class="feature-container">
+    <div class="feature-content">
+        <div class="main-info">
+            <h2 class="main-title" data-i18n="feature_title">Discover Our Vehicle Categories </h2>
+            <p class="main-description" data-i18n="feature_desc"> Find the perfect ride for every journey, from economy to luxury. Explore our diverse car categories!</p>
+        </div>
+        <div class="feature-swiper-container">
+            <div class="swiper featureSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide feature-slide" style="background-image: url('images/economy.png');" onclick="redirectToPage()">
+                        <h3 class="swiper-slide-txt" data-i18n="car_economy">Economy Cars</h3>
+                        <p class="rate" data-i18n="price_economy">starting from ₹200/hour</p>
+                    </div>
+                    <div class="swiper-slide feature-slide" style="background-image: url('images/sedan.png');" onclick="redirectToPage()">
+                        <h3 class="swiper-slide-txt" data-i18n="car_sedan">Sedans</h3>
+                        <p class="rate-txt" data-i18n="price_sedan">starting from ₹500/hour</p>
+                    </div>
+                    <div class="swiper-slide feature-slide" style="background-image: url('images/suv.jpg');" onclick="redirectToPage()">
+                        <h3 class="swiper-slide-txt" data-i18n="car_suv">SUVs & Crossovers</h3>
+                        <p class="rate-txt" data-i18n="price_suv">starting from ₹1000/hour</p>
+                    </div>
+                    <div class="swiper-slide feature-slide" style="background-image: url('images/luxury.jpg');" onclick="redirectToPage()">
+                        <h3 class="swiper-slide-txt" data-i18n="car_luxury">Luxury Cars</h3>
+                        <p class="rate-txt" data-i18n="price_luxury">starting from ₹2000/hour</p>
+                    </div>
+                    <div class="swiper-slide feature-slide" style="background-image: url('images/mpv.png');" onclick="redirectToPage()">
+                        <h3 class="swiper-slide-txt" data-i18n="car_mpv">MPVs</h3>
+                        <p class="rate-txt" data-i18n="price_mpv">starting from ₹600/hour</p>
+                    </div>
+                    <div class="swiper-slide feature-slide" style="background-image: url('images/electric.png');" onclick="redirectToPage()">
+                        <h3 class="swiper-slide-txt" data-i18n="car_electric">Electric & Hybrid Cars</h3>
+                        <p class="rate-txt" data-i18n="price_electric">starting from ₹300/hour</p>
+                    </div>
+                </div>
+        
+                <!-- Navigation -->
+                <div class="swiper-button-next feature-swiper-button-next"></div>
+                <div class="swiper-button-prev feature-swiper-button-prev"></div>
+        
+                <!-- Pagination -->
+                <div class="swiper-pagination feature-swiper-pagination"></div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+<div class="testimonial-container">
+    <div class="testimonial-content">
+        <h2 class="testimonial-title">
+            What Our Customers Say
+        </h2>
+        <div class="testimonial-grid">
+            <!--card 1-->
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Renting a car from this service was an amazing experience! The booking process was smooth, and the vehicle was in excellent condition. Highly recommended!"
+                <div class="testimonial-avatar">
+                    <img src="./images/person 2.jpg" class="avatar-image" >
+                </div>
+                <div class="testimonial-details">
+                    <h3 class="testimonial-name">Sarah Jonas</h3>
+                    <p class="testimonial-description">Frequent Traveler</p>
+                </div>
+                </div>
+            </div>
+            <!--card 2-->
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Great customer service and well-maintained cars. I had a hassle-free experience, and the pricing was very reasonable. Will definitely use again!" 
+                    
+                    <div class="testimonial-avatar">
+                    <img src="./images/person 1.jpg" class="avatar-image" >
+                </div>
+                <div class="testimonial-details">
+                    <h3 class="testimonial-name">Michael Davis</h3>
+                    <p class="testimonial-description">Business Professional</p>
+                </div>
+                </div>
+            </div>
+            <!--card 3-->
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "A fantastic rental experience! The pickup and drop-off were seamless, and the car was spotless. Perfect for my weekend getaway!"
+                    <div class="testimonial-avatar">
+                    <img src="./images/person 3.jpg" class="avatar-image" >
+                </div>
+                <div class="testimonial-details">
+                    <h3 class="testimonial-name">Emma Carter</h3>
+                    <p class="testimonial-description">Weekend Explorer</p>
+                </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+</div>
+<div class="newsletter-container">
+    <div class="newsletter-content">
+        <!--left part-->
+        <div class="news-left">
+            <img src="./images/bg.png" alt="newletter-img" loading="lazy">
+        </div>
+        <!--right part-->
+        <div class="news-right">
+            <div class="news-info">
+        <h2 class="news-title" data-i18n="newsletter_title">Get the latest updates</h2>
+        <p class="news-desc" data-i18n="newsletter_desc">Sign up for our newsletter</p>
+        </div>
+    <form class="news-form">
+        <input class="news-email" placeholder="email" data-i18n="newsletter_email">
+        <button class="news-send-button" data-i18n="newsletter_button">Send</button>
+</form>
+<div class="privacy-policy">
+    <span data-i18n="privacy_agree">By signing up to our newsletter you agree to our</span>
+    <a class="news-link" data-i18n="privacy_terms">Terms of service</a>
+    <span data-i18n="privacy_and">and</span>
+    <a class="news-link" data-i18n="privacy_policy">Privacy Policy</a>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-container">
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="comp-logo">
+                <a class="logo-link" href="#">
+                    <img src="./images/comp logo.png" alt="company logo" class="logo-png">
+                    QuickRent
+                </a>
+            </div>
+                <p class="filler-text" data-i18n="footer_tagline">Drive Your Dreams, Anytime, Anywhere.</p>
+                <div class="social">
+                    <a class="social-link" href="#">
+                        <img class="social-png" src="./images/insta.png" alt="social-icon">
+                    </a>
+                    <a class="social-link" href="#">
+                        <img class="social-png" src="./images/x.png" alt="social-icon">
+                    </a>
+                    <a class="social-link" href="#">
+                        <img class="social-png" src="./images/facebook.png" alt="social-icon">
+                    </a>
+                    <a class="social-link" href="#">
+                        <img class="social-png" src="./images/youtube.png" alt="social-icon">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-grid">
+                <!--column 1 -->
+                <div class="footer-grid-column">
+                    <div class="footer-grid-heading" data-i18n="footer_cars">
+                        Category Of Cars
+                    </div>
+                    <ul class="footer-links-list">
+                        <li>
+                            <a href="#economy-cars" class="footer-link" data-i18n="footer_economy"> Economy Cars</a>
+                        </li>
+                        <li>
+                            <a href="#suvs" class="footer-link" data-i18n="footer_suvs">SUVs & Crossovers </a>
+                        </li>
+                        <li>
+                            <a href="#sedan" class="footer-link" data-i18n="footer_sedan"> Sedan Cars</a>
+                        </li>
+                        <li>
+                            <a href="#luxury" class="footer-link" data-i18n="footer_luxury">Luxury & Premium Cars</a>
+                        </li>
+                    </ul>
+                </div>
+                <!--column 2-->
+                <div class="footer-grid-column">
+                    <div class="footer-grid-heading" data-i18n="footer_company">
+                        Company
+                    </div>
+                    <ul class="footer-links-list">
+                        <li>
+                            <a href="index.html" class="footer-link" data-i18n="footer_home"> Home</a>
+                        </li>
+                        <li>
+                            <a href="about.html" class="footer-link" data-i18n="footer_about"> About</a>
+                        </li>
+                        <li>
+                            <a href="login.html" class="footer-link" data-i18n="footer_login"> Login</a>
+                        </li>
+                        <li>
+                            <a href="booking.html" class="footer-link" data-i18n="footer_booking"> Booking</a>
+                        </li>
+                       
+                    </ul>
+                </div>
+                <!--column 3-->
+                <div class="footer-grid-column">
+                    <div class="footer-grid-heading" data-i18n="footer_support">
+                       Support
+                    </div>
+                    <ul class="footer-links-list">
+                        <li>
+                            <a href="contact.html" class="footer-link" data-i18n="footer_contact">Contact</a>
+                        </li>
+                        <li>
+                            <a href="#FAQs" class="footer-link" data-i18n="footer_faq"> Frequently Asked Questions</a>
+                        </li>
+                        <li>
+                            <a href="#Help-center" class="footer-link"> Help Center</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+                <!--column 4-->
+                <div class="footer-grid-column">
+                    <div class="footer-grid-heading">
+                        Legal
+                    </div>
+                    <ul class="footer-links-list">
+                        <li>
+                            <a href="#terms&conditions" class="footer-link"> Terms & Conditions</a>
+                        </li>
+                        <li>
+                            <a href="#privacy-policy" class="footer-link"> Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="#cookie-setting" class="footer-link"> cookie Setting</a>
+                        </li>
+                       
+                    </ul>
+                </div>
+             </div>
+        
+
+    </footer>
+    <div class="footer-copyright" data-i18n="footer_copyright">
+        © 2025 - Present QuickRent. All rights reserved.
+    </div>
+</div>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="./js/swiper.js"></script> <!-- Link to Swiper.js -->
+  
+  <!-- Razorpay Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  
+  <!-- Multi-Language Support -->
+  <script src="./js/language.js"></script>
+  
+  <!-- AI Chatbot -->
+  <script src="./js/chatbot.js"></script>
+
+  <!-- Redirect Function -->
+  <script>
+      function redirectToPage() {
+          window.location.href = "cars.html"; // Redirects to another page when a slide is clicked
+      }
+  </script>
+
+</body>
+</html>

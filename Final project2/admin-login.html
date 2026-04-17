@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+    <div class="header">
+        <header class="header-content">
+            <a href="index.html" class="logo">
+                <img src="./images/comp logo.png" alt="logo image" class="logo-image">
+                <span class="logo-text">QuickRent</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="admin-login.html" class="nav-link">Admin Dashboard</a>             
+            </nav>
+            <a href="contact.html" class="contact-button">Contact Us</a>
+        </header>
+    </div>
+
+    <div class="admin-login-container">
+        <!-- Close button -->
+        <button class="close-btn" onclick="goBack()">✖</button>
+
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+            <label for="adminUsername">Username:</label>
+            <input type="text" id="adminUsername" required>
+            
+            <label for="adminPassword">Password:</label>
+            <input type="password" id="adminPassword" required>
+            
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <script>
+
+            function goBack() {
+            window.location.href = "index.html"; // Redirect to index.html
+          }
+        document.getElementById("adminLoginForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const username = document.getElementById("adminUsername").value;
+            const password = document.getElementById("adminPassword").value;
+
+            const response = await fetch("/admin/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("admin", username);
+                window.location.href = "admin-dashboard.html";
+            } else {
+                alert(data.message);
+            }
+        });
+
+
+    </script>
+    <script src="./js/chatbot.js"></script>
+</body>
+</html>

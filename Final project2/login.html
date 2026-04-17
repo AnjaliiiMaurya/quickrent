@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | QuickRent</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="header">
+        <header class="header-content">
+            <a href="index.html" class="logo">
+                <img src="./images/comp logo.png" alt="QuickRent Logo" class="logo-image">
+                <span class="logo-text">QuickRent</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="login.html" class="nav-link active">Login</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="admin-login.html" class="nav-link">Admin Dashboard</a>
+            </nav>
+            <a href="contact.html" class="contact-button">Contact Us</a>
+            <button type="button" class="menu-button">
+                <img src="./images/menu_icon.jpg" alt="menu-button" class="menu-icon">
+            </button>
+        </header>
+    </div>
+
+    <div class="wrapper login">
+        <div class="container">
+            <div class="col-left">
+                <div class="login-text">
+                    <p>Don't have an account?</p>
+                    <a href="register.html" class="btn">Register</a>
+                </div>
+            </div>
+
+            <div class="col-right">
+                <div class="login-form">
+                    <h2>User Login</h2>
+                    <form id="loginForm">
+                        <p>
+                            <label>Username<span>*</span></label>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </p>
+                        <p>
+                            <label>Password<span>*</span></label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </p>
+                        <p>
+                            <input type="submit" value="Sign In">
+                        </p>
+                        <p id="message" class="error-message"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+    
+        const loginData = {
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        };
+        
+        console.log('Login attempt:', loginData);
+    
+        try {
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(loginData)
+            });
+            
+            console.log('Response status:', response.status);
+            const result = await response.json();
+            console.log('Response data:', result);
+        
+            if (response.ok) {
+                localStorage.setItem("userId", result.userId);
+                localStorage.setItem("username", result.username);
+                localStorage.setItem("email", result.email);
+                localStorage.setItem("userPassword", loginData.password);
+        
+                alert("Login successful!");
+                window.location.href = "dashboard.html"; // Redirect to user dashboard
+            } else {
+                alert(result.message);
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            alert('Error: ' + error.message);
+        }
+    });
+    </script>
+    <script src="./js/chatbot.js"></script>
+</body>
+</html>
