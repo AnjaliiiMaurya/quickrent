@@ -14,38 +14,40 @@
                 <span class="logo-text">QuickRent</span>
             </a>
             <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="cars.html" class="nav-link">Cars</a>
-                <a href="login.html" class="nav-link">Login</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="admin-login.html" class="nav-link">Admin Dashboard</a>             
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin Dashboard</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
             </nav>
-            <a href="contact.html" class="contact-button">Contact Us</a>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
         </header>
     </div>
     <div class="signupFrm">
         <form id="registerForm" class="form">
-            <h1 class="title">Registration</h1>
+            <h1 class="title" data-i18n="auth_register">Registration</h1>
 
             <div class="inputContainer">
                 <input type="email" id="email" class="input" required>
-                <label class="label">Email</label>
+                <label class="label" data-i18n="auth_email">Email</label>
             </div>
             <div class="inputContainer">
                 <input type="text" id="username" class="input" required>
-                <label class="label">Username</label>
+                <label class="label" data-i18n="auth_username">Username</label>
             </div>
             <div class="inputContainer">
                 <input type="password" id="password" class="input" required>
-                <label class="label">Password</label>
+                <label class="label" data-i18n="auth_password">Password</label>
             </div>
             <div class="inputContainer">
                 <input type="password" id="confirmPassword" class="input" required>
-                <label class="label">Confirm Password</label>
+                <label class="label" data-i18n="auth_confirm_password">Confirm Password</label>
             </div>
-            <input type="submit" class="submitBtn" value="Register">
+            <input type="submit" class="submitBtn" value="Register" data-i18n="auth_register_btn">
         </form>
     </div>
+    <script src="./js/language.js"></script>
     <script>
       document.getElementById('registerForm').addEventListener('submit', async function (e) {
           e.preventDefault();

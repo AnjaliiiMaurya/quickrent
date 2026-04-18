@@ -31,8 +31,13 @@ const razorpay = new Razorpay({
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cors());
-app.use(express.static("Final project2"));
+app.use(express.static(path.join(__dirname, "Final project2")));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// Implicitly handle root get requests just in case static path caching misses index.html on Hostinger
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "Final project2", "index.html"));
+});
 
 // Multer Storage for File Uploads
 const storage = multer.diskStorage({
@@ -477,7 +482,7 @@ app.get("/admin/users", async (req, res) => {
 // **Admin Dashboard - Get All Bookings**
 app.get("/admin/bookings", async (req, res) => {
     try {
-        const bookings = await Booking.find({}).populate("userId", "username email");
+        const bookings = await Booking.find({}).populate("userId", "username email aadharNumber drivingLicense aadharUpload drivingLicenseUpload");
         res.json(bookings);
     } catch (error) {
         console.error("Fetch bookings error:", error);

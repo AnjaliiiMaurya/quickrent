@@ -19,18 +19,32 @@ const translations = {
         "company_title": "Driven by Trust, Preferred by Travelers",
         "feature_title": "Discover Our Vehicle Categories",
         "feature_desc": "Find the perfect ride for every journey, from economy to luxury. Explore our diverse car categories!",
+        "booking_title": "Book Your Car Rental",
         "booking_full_name": "Full Name",
         "booking_email": "Email",
         "booking_phone": "Phone Number",
         "booking_pickup": "Pickup Location",
         "booking_pickup_date": "Pickup Date",
+        "booking_pickup_time": "Pickup Time",
         "booking_dropoff": "Dropoff Location",
         "booking_dropoff_date": "Dropoff Date",
+        "booking_dropoff_time": "Dropoff Time",
         "booking_car_type": "Car Type",
         "booking_car_model": "Car Model",
         "booking_total_price": "Total Price",
         "booking_confirm": "Confirm Booking",
         "booking_cancel": "Cancel",
+        "booking_select_car": "Select a car",
+        "verification_title": "Document Verification",
+        "verification_aadhar_number": "Aadhar Number",
+        "verification_aadhar_upload": "Upload Aadhar Card",
+        "verification_dl_number": "Driving License Number",
+        "verification_dl_upload": "Upload Driving License",
+        "car_economy_short": "Economy",
+        "car_sedan_short": "Sedan",
+        "car_suv_short": "SUV",
+        "car_luxury_short": "Luxury",
+        "car_electric_short": "Electric",
 
         // Dashboard
         "dashboard_title": "User Dashboard",
@@ -131,6 +145,9 @@ const translations = {
         "footer_help": "Help Center",
         "footer_legal": "Legal",
         "footer_terms": "Terms & Conditions",
+        "footer_privacy": "Privacy Policy",
+        "footer_cookie": "Cookie Settings",
+        "footer_tagline": "Drive Your Dreams, Anytime, Anywhere.",
         "footer_copyright": "© 2025 - Present QuickRent. All rights reserved."
     },
     hi: {
@@ -146,24 +163,38 @@ const translations = {
 
         // Home Page
         "home_label": "साहसिक कार्य प्रतीक्षा - किराया और अन्वेषण करें!",
-        "home_title": "अपनी कार किराए पर लेकर दुनिया का अन्वेषण करें!",
+        "home_title": "हमारी कार किराए पर लेकर दुनिया का अन्वेषण करें!",
         "home_desc": "QuickRent में आपका स्वागत है, आपका विश्वसनीय कार किराया भागीदार एक सुगम और परेशानी-मुक्त यात्रा के लिए। चाहे आप व्यावसायिक हों या आनंद के लिए यात्रा कर रहे हों, हम आपकी जरूरतों को पूरा करने के लिए विस्तृत वाहनों की पेशकश करते हैं। एक निर्बाध बुकिंग प्रक्रिया, प्रतिस्पर्धी मूल्य निर्धारण, और शीर्ष-पायदान सेवा का आनंद लें। QuickRent के साथ, आपकी सही कार बस एक क्लिक दूर है।",
         "cars_explore": "बेड़े का अन्वेषण करें",
         "company_title": "विश्वास द्वारा संचालित, यात्रियों द्वारा पसंद",
         "feature_title": "अपने वाहन श्रेणियों की खोज करें",
         "feature_desc": "हर यात्रा के लिए सही सवारी खोजें, अर्थव्यवस्था से लेकर विलासिता तक। हमारी विविध कार श्रेणियों का अन्वेषण करें!",
+        "booking_title": "हमारी कार किराया बुक करें",
         "booking_full_name": "पूरा नाम",
         "booking_email": "ईमेल",
         "booking_phone": "फोन नंबर",
         "booking_pickup": "पिकअप स्थान",
         "booking_pickup_date": "पिकअप तारीख",
+        "booking_pickup_time": "पिकअप समय",
         "booking_dropoff": "ड्रॉपऑफ स्थान",
         "booking_dropoff_date": "ड्रॉपऑफ तारीख",
+        "booking_dropoff_time": "ड्रॉपऑफ समय",
         "booking_car_type": "कार का प्रकार",
         "booking_car_model": "कार मॉडल",
         "booking_total_price": "कुल कीमत",
         "booking_confirm": "बुकिंग की पुष्टि करें",
         "booking_cancel": "रद्द करें",
+        "booking_select_car": "कार चुनें",
+        "verification_title": "दस्तावेज़ सत्यापन",
+        "verification_aadhar_number": "आधार नंबर",
+        "verification_aadhar_upload": "आधार कार्ड अपलोड करें",
+        "verification_dl_number": "ड्राइविंग लाइसेंस नंबर",
+        "verification_dl_upload": "ड्राइविंग लाइसेंस अपलोड करें",
+        "car_economy_short": "इकोनॉमी",
+        "car_sedan_short": "सेडान",
+        "car_suv_short": "एसयूवी",
+        "car_luxury_short": "लक्ज़री",
+        "car_electric_short": "इलेक्ट्रिक",
 
         // Dashboard
         "dashboard_title": "उपयोगकर्ता डैशबोर्ड",
@@ -264,6 +295,9 @@ const translations = {
         "footer_help": "सहायता केंद्र",
         "footer_legal": "कानूनी",
         "footer_terms": "शर्तें और शर्तें",
+        "footer_privacy": "गोपनीयता नीति",
+        "footer_cookie": "कुकी सेटिंग्स",
+        "footer_tagline": "अपने सपनों की ड्राइव, कभी भी, कहीं भी।",
         "footer_copyright": "© 2025 - वर्तमान QuickRent। सर्वाधिकार सुरक्षित।"
     }
 };
@@ -306,7 +340,9 @@ class LanguageManager {
             }
             
             if (translatedText) {
-                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                if (element.tagName === 'INPUT' && ['submit', 'button', 'reset'].includes(element.type)) {
+                    element.value = translatedText;
+                } else if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                     element.placeholder = translatedText;
                 } else {
                     element.textContent = translatedText;

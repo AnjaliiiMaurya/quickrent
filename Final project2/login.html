@@ -17,13 +17,14 @@
                 <span class="logo-text">QuickRent</span>
             </a>
             <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="cars.html" class="nav-link">Cars</a>
-                <a href="login.html" class="nav-link active">Login</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="admin-login.html" class="nav-link">Admin Dashboard</a>
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link active" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin Dashboard</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>
             </nav>
-            <a href="contact.html" class="contact-button">Contact Us</a>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
             <button type="button" class="menu-button">
                 <img src="./images/menu_icon.jpg" alt="menu-button" class="menu-icon">
             </button>
@@ -34,25 +35,25 @@
         <div class="container">
             <div class="col-left">
                 <div class="login-text">
-                    <p>Don't have an account?</p>
-                    <a href="register.html" class="btn">Register</a>
+                    <p data-i18n="auth_no_account">Don't have an account?</p>
+                    <a href="register.html" class="btn" data-i18n="auth_register">Register</a>
                 </div>
             </div>
 
             <div class="col-right">
                 <div class="login-form">
-                    <h2>User Login</h2>
+                    <h2 data-i18n="login_user_title">User Login</h2>
                     <form id="loginForm">
                         <p>
-                            <label>Username<span>*</span></label>
-                            <input type="text" id="username" placeholder="Enter your username" required>
+                            <label data-i18n="auth_username">Username</label><span>*</span>
+                            <input type="text" id="username" placeholder="Enter your username" data-i18n="placeholder_username" required>
                         </p>
                         <p>
-                            <label>Password<span>*</span></label>
-                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <label data-i18n="auth_password">Password</label><span>*</span>
+                            <input type="password" id="password" placeholder="Enter your password" data-i18n="placeholder_password" required>
                         </p>
                         <p>
-                            <input type="submit" value="Sign In">
+                            <input type="submit" value="Sign In" data-i18n="auth_sign_in">
                         </p>
                         <p id="message" class="error-message"></p>
                     </form>
@@ -61,6 +62,7 @@
         </div>
     </div>
 
+    <script src="./js/language.js"></script>
     <script>
     document.getElementById("loginForm").addEventListener("submit", async function (event) {
         event.preventDefault();

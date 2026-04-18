@@ -105,27 +105,57 @@ class RazorpayPaymentHandler {
 // Initialize payment handler
 const paymentHandler = new RazorpayPaymentHandler();
 
+function combineDateAndTime(dateValue, timeValue) {
+    if (!dateValue) return '';
+    return `${dateValue}T${timeValue || '00:00'}`;
+}
+
+async function uploadVerificationDocuments(userId, formData) {
+    const documentData = new FormData();
+    documentData.append('aadharNumber', formData.get('aadharNumber'));
+    documentData.append('drivingLicense', formData.get('drivingLicense'));
+    documentData.append('aadharUpload', formData.get('aadharUpload'));
+    documentData.append('drivingLicenseUpload', formData.get('drivingLicenseUpload'));
+
+    const response = await fetch(`/upload-documents/${userId}`, {
+        method: 'POST',
+        body: documentData
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+        throw new Error(result.message || 'Document verification upload failed');
+    }
+
+    return result;
+}
+
 // Confirm booking function (to be called from booking.html)
 async function confirmBookingWithPayment() {
     const form = document.getElementById('bookingForm');
+    const carModelSelect = document.getElementById('carModel');
+    const selectedModelOption = carModelSelect?.selectedOptions[0];
     
     // Get form data
     const formData = new FormData(form);
+    const userId = localStorage.getItem('userId');
     const bookingData = {
-        userId: localStorage.getItem('userId'),
+        userId,
         fullName: formData.get('fullName'),
         email: formData.get('email'),
         phone: formData.get('phone'),
         pickup: formData.get('pickup'),
-        pickupDate: formData.get('pickupDate'),
+        pickupDate: combineDateAndTime(formData.get('pickupDate'), formData.get('pickupTime')),
         dropoff: formData.get('dropoff'),
-        dropoffDate: formData.get('dropoffDate'),
-        carType: formData.get('carType'),
-        carModel: formData.get('carModel'),
+        dropoffDate: combineDateAndTime(formData.get('dropoffDate'), formData.get('dropoffTime')),
+        carType: selectedModelOption?.dataset.type || formData.get('carType'),
+        carModel: selectedModelOption?.value || formData.get('carModel'),
         totalPrice: parseFloat(formData.get('totalPrice')) || 0
     };
 
     try {
+        await uploadVerificationDocuments(userId, formData);
+
         // Create booking
         const bookingResponse = await fetch('/bookings', {
             method: 'POST',
@@ -160,7 +190,7 @@ async function confirmBookingWithPayment() {
 
     } catch (error) {
         console.error('Booking error:', error);
-        alert('Failed to create booking');
+        alert(error.message || 'Failed to create booking');
         return false;
     }
 }

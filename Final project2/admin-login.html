@@ -15,13 +15,14 @@
                 <span class="logo-text">QuickRent</span>
             </a>
             <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="cars.html" class="nav-link">Cars</a>
-                <a href="login.html" class="nav-link">Login</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="admin-login.html" class="nav-link">Admin Dashboard</a>             
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin Dashboard</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
             </nav>
-            <a href="contact.html" class="contact-button">Contact Us</a>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
         </header>
     </div>
 
@@ -29,18 +30,19 @@
         <!-- Close button -->
         <button class="close-btn" onclick="goBack()">✖</button>
 
-        <h2>Admin Login</h2>
+        <h2 data-i18n="admin_login_title">Admin Login</h2>
         <form id="adminLoginForm">
-            <label for="adminUsername">Username:</label>
+            <label for="adminUsername" data-i18n="auth_username">Username:</label>
             <input type="text" id="adminUsername" required>
             
-            <label for="adminPassword">Password:</label>
+            <label for="adminPassword" data-i18n="auth_password">Password:</label>
             <input type="password" id="adminPassword" required>
             
-            <button type="submit">Login</button>
+            <button type="submit" data-i18n="auth_login_btn">Login</button>
         </form>
     </div>
 
+    <script src="./js/language.js"></script>
     <script>
 
             function goBack() {

@@ -14,107 +14,178 @@
             <button id="logoutButton" style="background: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
         </div>
 
-        
         <table>
             <caption>User Details</caption>
             <tr><th>Email</th><td id="email"></td></tr>
         </table>
 
         <table>
-            <caption>Booking Details</caption>
-            <thead>
-                <tr>
-                    <th>Car Model</th>
-                    <th>Pickup Date</th>
-                    <th>Drop-off Date</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="booking-details"></tbody>
+            <caption>Document Verification</caption>
+            <tr><th>Aadhar Number</th><td id="aadharNumber">N/A</td></tr>
+            <tr><th>Driving License Number</th><td id="drivingLicense">N/A</td></tr>
+            <tr><th>Aadhar Card</th><td id="aadharDocument">N/A</td></tr>
+            <tr><th>Driving License</th><td id="drivingLicenseDocument">N/A</td></tr>
         </table>
 
-        <table>
-            <caption>Payment Details</caption>
-            <tr><th>Aadhar Number</th><td id="aadharNumber"></td></tr>
-            <tr><th>Driving License</th><td id="drivingLicense"></td></tr>
-            <tr><th>Total Amount Paid </th><td id="amount"></td></tr>
-            <tr><th>Aadhar Image</th><td><img id="aadharImage" src="" alt="Aadhar Image" width="200"></td></tr>
-            <tr><th>License Image</th><td><img id="licenseImage" src="" alt="License Image" width="200"></td></tr>
-        </table>
+        <div class="table-wrapper">
+            <table>
+                <caption>Booking Details</caption>
+                <thead>
+                    <tr>
+                        <th>Car Type</th>
+                        <th>Car Model</th>
+                        <th>Pickup Place</th>
+                        <th>Drop-off Place</th>
+                        <th>Pickup Date & Time</th>
+                        <th>Drop-off Date & Time</th>
+                        <th>Payment Status</th>
+                        <th>Total Amount Paid</th>
+                        <th>Booking Status</th>
+                    </tr>
+                </thead>
+                <tbody id="booking-details"></tbody>
+            </table>
+        </div>
     </div>
-<script>
 
-document.addEventListener("DOMContentLoaded", async function() { 
-    const userId = localStorage.getItem("userId");
-    const username = localStorage.getItem("username");
-
-    if (!userId || !username) {
-        alert("Please log in first.");
-        window.location.href = "login.html";
-        return;
-    }
-
-    document.getElementById("username").textContent = username;
-
-    try {
-        const response = await fetch(`/dashboard/${userId}`);
-        const data = await response.json();
-
-        console.log(data); // Log the full data object to check if payments are included
-
-        // ✅ Display email
-        document.getElementById("email").textContent = data.email || "Not Available";
-
-        // ✅ Display payment details
-        document.getElementById("aadharNumber").textContent = data.payments.aadharNumber || "N/A";
-        document.getElementById("drivingLicense").textContent = data.payments.drivingLicense || "N/A";
-        document.getElementById("amount").textContent = `₹${data.payments.amount || "0"}`;
-
-        // ✅ Display images
-        if (data.payments.aadharUpload) {
-            document.getElementById("aadharImage").src = `/uploads/${data.payments.aadharUpload}`;
-        }
-        if (data.payments.drivingLicenseUpload) {
-            document.getElementById("licenseImage").src = `/uploads/${data.payments.drivingLicenseUpload}`;
+    <script>
+        function escapeHtml(value) {
+            return String(value ?? "N/A")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
-        // ✅ Display Booking Details
-        const bookingTable = document.getElementById("booking-details");
-        bookingTable.innerHTML = ""; // Clear previous entries
-        if (data.bookings.length > 0) {
-            data.bookings.forEach(booking => {
-                const row = `<tr>
-                    <td>${booking.carModel}</td>
-                    <td>${booking.pickupDate}</td>
-                    <td>${booking.dropoffDate}</td>
-                    <td>${booking.status}</td>
-                </tr>`;
-                bookingTable.innerHTML += row;
+        function formatDateTime(value) {
+            if (!value) return "N/A";
+
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "N/A";
+
+            return date.toLocaleString("en-IN", {
+                year: "numeric",
+                month: "short",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit"
             });
-        } else {
-            bookingTable.innerHTML = "<tr><td colspan='4'>No bookings found</td></tr>";
         }
 
-    } catch (error) {
-        console.error("Error fetching dashboard data:", error);
-    }
-});
+        function formatCurrency(value) {
+            const amount = Number(value || 0);
+            return new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
 
-// ✅ Book Now button
-document.getElementById("bookNowButton").addEventListener("click", function() {
-    window.location.href = "booking.html";
-});
+        function formatCarType(value) {
+            const labels = {
+                economy: "Economy",
+                sedan: "Sedan",
+                suv: "SUV",
+                luxury: "Luxury",
+                mpv: "MPV",
+                electric: "Electric"
+            };
+            return labels[String(value || "").toLowerCase()] || value || "N/A";
+        }
 
-// ✅ Logout button functionality
-document.getElementById("logoutButton").addEventListener("click", function() {
-    localStorage.removeItem("userId");
-    localStorage.removeItem("username");
-    localStorage.removeItem("email");
-    localStorage.removeItem("userPassword");
-    window.location.href = "login.html";
-});
+        function formatCarModel(value) {
+            const legacyCategoryValues = ["economy", "sedan", "suv", "luxury", "mpv", "electric"];
+            if (legacyCategoryValues.includes(String(value || "").toLowerCase())) {
+                return "Model not captured";
+            }
+            return value || "N/A";
+        }
 
-</script>
-<script src="./js/chatbot.js"></script>
+        function findPaymentForBooking(payments, booking) {
+            return payments.find(payment => {
+                const paymentBookingId = typeof payment.bookingId === "object" ? payment.bookingId?._id : payment.bookingId;
+                return paymentBookingId && String(paymentBookingId) === String(booking._id);
+            });
+        }
+
+        function renderDocumentLink(filename, label) {
+            if (!filename) return "N/A";
+            const safeFilename = encodeURIComponent(filename);
+            return `<a href="/uploads/${safeFilename}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+        }
+
+        document.addEventListener("DOMContentLoaded", async function() {
+            const userId = localStorage.getItem("userId");
+            const username = localStorage.getItem("username");
+
+            if (!userId || !username) {
+                alert("Please log in first.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            document.getElementById("username").textContent = username;
+
+            try {
+                const response = await fetch(`/dashboard/${userId}`);
+                if (!response.ok) {
+                    throw new Error("Failed to fetch dashboard data");
+                }
+
+                const data = await response.json();
+                const bookings = Array.isArray(data.bookings) ? data.bookings : [];
+                const payments = Array.isArray(data.payments) ? data.payments : [];
+                const documents = data.documents || {};
+
+                document.getElementById("email").textContent = data.email || "Not Available";
+                document.getElementById("aadharNumber").textContent = documents.aadharNumber || "N/A";
+                document.getElementById("drivingLicense").textContent = documents.drivingLicense || "N/A";
+                document.getElementById("aadharDocument").innerHTML = renderDocumentLink(documents.aadharUpload, "View Aadhar Card");
+                document.getElementById("drivingLicenseDocument").innerHTML = renderDocumentLink(documents.drivingLicenseUpload, "View Driving License");
+
+                const bookingTable = document.getElementById("booking-details");
+
+                if (bookings.length > 0) {
+                    bookingTable.innerHTML = bookings.map(booking => {
+                        const payment = findPaymentForBooking(payments, booking);
+                        const paymentStatus = booking.paymentStatus || payment?.status || "Pending";
+                        const paidAmount = paymentStatus === "Completed" ? (payment?.amount || booking.totalPrice || 0) : 0;
+
+                        return `<tr>
+                            <td>${escapeHtml(formatCarType(booking.carType))}</td>
+                            <td>${escapeHtml(formatCarModel(booking.carModel))}</td>
+                            <td>${escapeHtml(booking.pickup)}</td>
+                            <td>${escapeHtml(booking.dropoff)}</td>
+                            <td>${formatDateTime(booking.pickupDate)}</td>
+                            <td>${formatDateTime(booking.dropoffDate)}</td>
+                            <td>${escapeHtml(paymentStatus)}</td>
+                            <td>${formatCurrency(paidAmount)}</td>
+                            <td>${escapeHtml(booking.status)}</td>
+                        </tr>`;
+                    }).join("");
+                } else {
+                    bookingTable.innerHTML = "<tr><td colspan='9'>No bookings found</td></tr>";
+                }
+            } catch (error) {
+                console.error("Error fetching dashboard data:", error);
+                document.getElementById("booking-details").innerHTML = "<tr><td colspan='9'>Failed to load bookings</td></tr>";
+            }
+        });
+
+        document.getElementById("bookNowButton").addEventListener("click", function() {
+            window.location.href = "booking.html";
+        });
+
+        document.getElementById("logoutButton").addEventListener("click", function() {
+            localStorage.removeItem("userId");
+            localStorage.removeItem("username");
+            localStorage.removeItem("email");
+            localStorage.removeItem("userPassword");
+            window.location.href = "login.html";
+        });
+    </script>
+    <script src="./js/language.js"></script>
+    <script src="./js/chatbot.js"></script>
 </body>
 </html>

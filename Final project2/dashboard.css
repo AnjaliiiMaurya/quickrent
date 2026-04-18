@@ -8,8 +8,8 @@ body {
 
 /* Dashboard Container */
 .dashboard-container {
-    width: 90%;
-    max-width: 900px;
+    width: 100%;
+    max-width: 1700px;
     margin: 20px auto;
     background: white;
     padding: 20px;
@@ -44,10 +44,16 @@ table {
     margin-top: 10px;
 }
 
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
 th, td {
     border: 1px solid #ddd;
     padding: 10px;
     text-align: center;
+    white-space: nowrap;
 }
 
 th {

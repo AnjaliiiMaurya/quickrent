@@ -7,16 +7,15 @@
     <link rel="stylesheet" href="booking.css"> <!-- Link to CSS file -->
     <style>
         .language-toggle {
-            background: #667eea;
-            color: white;
-            padding: 8px 12px;
+            background: #ffffff;
+            padding: 0px 12px;
             border-radius: 5px;
             cursor: pointer;
             border: none;
-            font-size: 14px;
+            font-size: 1.125rem;
         }
         .language-toggle:hover {
-            background: #764ba2;
+            background: #ffffff;
         }
     </style>
 </head>
@@ -32,7 +31,7 @@
                 <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
                 <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
                 <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
-                <a href="admin.html" class="nav-link">Admin</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin</a>
                 <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
             </nav>
             <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
@@ -42,7 +41,7 @@
     <section class="booking-section">
         <h2 class="booking-title" data-i18n="booking_title">Book Your Car Rental</h2>
 
-        <form id="bookingForm" class="booking-form">
+        <form id="bookingForm" class="booking-form" enctype="multipart/form-data">
             <div class="form-group">
                 <label for="fullName" data-i18n="booking_full_name">Full Name</label>
                 <input type="text" id="fullName" name="fullName" data-i18n="booking_full_name" placeholder="Enter your full name" required>
@@ -69,6 +68,11 @@
             </div>
 
             <div class="form-group">
+                <label for="pickupTime" data-i18n="booking_pickup_time">Pick-Up Time</label>
+                <input type="time" id="pickupTime" name="pickupTime" required>
+            </div>
+
+            <div class="form-group">
                 <label for="dropoff" data-i18n="booking_dropoff">Drop-Off Location</label>
                 <input type="text" id="dropoff" name="dropoff" placeholder="Enter drop-off location" required>
             </div>
@@ -79,51 +83,83 @@
             </div>
 
             <div class="form-group">
+                <label for="dropoffTime" data-i18n="booking_dropoff_time">Drop-Off Time</label>
+                <input type="time" id="dropoffTime" name="dropoffTime" required>
+            </div>
+
+            <div class="form-group">
                 <label for="carType" data-i18n="booking_car_type">Select Car Category</label>
                 <select id="carType" name="carType" required>
-                    <option value="" disabled selected>Select a car</option>
-                    <option value="economy">Economy</option>
-                    <option value="sedan">Sedan</option>
-                    <option value="suv">SUV</option>
-                    <option value="luxury">Luxury</option>
-                    <option value="electric">Electric</option>
+                    <option value="" disabled selected data-i18n="booking_select_car">Select a car</option>
+                    <option value="economy" data-i18n="car_economy_short">Economy</option>
+                    <option value="sedan" data-i18n="car_sedan_short">Sedan</option>
+                    <option value="suv" data-i18n="car_suv_short">SUV</option>
+                    <option value="luxury" data-i18n="car_luxury_short">Luxury</option>
+                    <option value="electric" data-i18n="car_electric_short">Electric</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label for="carModel" data-i18n="booking_car_model">Select Car Model</label>
                 <select id="carModel" name="carModel" required>
-                    <option value="" disabled selected>Select a car</option>
-                    <option value="suv">Mahindra XUV700 (SUVs & Crossovers)</option>
-                    <option value="suv">Tata Harrier (SUVs & Crossovers)</option>
-                    <option value="suv">Hyundai Creta (SUVs & Crossovers)</option>
-                    <option value="suv">Kia Seltos (SUVs & Crossovers)</option>
-                    <option value="suv">Toyota Fortuner (SUVs & Crossovers)</option>
-                    <option value="electric">MG Hector (SUVs & Crossovers)</option>
-                    <option value="economy">Maruti Suzuki Dzire(Sedan)</option>
-                    <option value="sedan">Honda Amaze(Sedan)</option>
-                    <option value="suv">Hyundai Verna(Sedan)</option>
-                    <option value="luxury">Toyota Yaris(Sedan)</option>
-                    <option value="electric">Honda City(Sedan)</option>
-                    <option value="electric">Mercedes-Benz E-Class(Luxury)</option>
-                    <option value="economy">Audi A6(Luxury)</option>
-                    <option value="sedan">BMW 5 Series (Luxury)</option>
-                    <option value="suv">Jaguar XF (Luxury)</option>
-                    <option value="luxury">Volvo S90 (Luxury)</option>
-                    <option value="electric">Lexus ES 300h (Luxury)</option>
-                    <option value="electric">Toyota Innova Crysta(MPV)</option>
-                    <option value="economy">Maruti Suzuki Ertiga(MPV)</option>
-                    <option value="sedan">Kia Carens(MPV)</option>
-                    <option value="suv">Mahindra Marazzo(MPV)</option>
-                    <option value="luxury">Renault Triber(MPV)</option>
-                    <option value="electric">Hyundai Alcazar(MPV)</option>
-                    <option value="electric">Maruti Suzuki Ertiga(MPV)</option>
+                    <option value="" disabled selected data-i18n="booking_select_car">Select a car</option>
+                    <option value="Mahindra XUV700" data-type="suv">Mahindra XUV700</option>
+                    <option value="Tata Harrier" data-type="suv">Tata Harrier</option>
+                    <option value="Hyundai Creta" data-type="suv">Hyundai Creta</option>
+                    <option value="Kia Seltos" data-type="suv">Kia Seltos</option>
+                    <option value="Toyota Fortuner" data-type="suv">Toyota Fortuner</option>
+                    <option value="MG Hector" data-type="suv">MG Hector</option>
+                    <option value="Maruti Suzuki Dzire" data-type="sedan">Maruti Suzuki Dzire</option>
+                    <option value="Honda Amaze" data-type="sedan">Honda Amaze</option>
+                    <option value="Hyundai Verna" data-type="sedan">Hyundai Verna</option>
+                    <option value="Toyota Yaris" data-type="sedan">Toyota Yaris</option>
+                    <option value="Honda City" data-type="sedan">Honda City</option>
+                    <option value="Mercedes-Benz E-Class" data-type="luxury">Mercedes-Benz E-Class</option>
+                    <option value="Audi A6" data-type="luxury">Audi A6</option>
+                    <option value="BMW 5 Series" data-type="luxury">BMW 5 Series</option>
+                    <option value="Jaguar XF" data-type="luxury">Jaguar XF</option>
+                    <option value="Volvo S90" data-type="luxury">Volvo S90</option>
+                    <option value="Lexus ES 300h" data-type="luxury">Lexus ES 300h</option>
+                    <option value="Toyota Innova Crysta" data-type="mpv">Toyota Innova Crysta</option>
+                    <option value="Maruti Suzuki Ertiga" data-type="mpv">Maruti Suzuki Ertiga</option>
+                    <option value="Kia Carens" data-type="mpv">Kia Carens</option>
+                    <option value="Mahindra Marazzo" data-type="mpv">Mahindra Marazzo</option>
+                    <option value="Renault Triber" data-type="mpv">Renault Triber</option>
+                    <option value="Hyundai Alcazar" data-type="mpv">Hyundai Alcazar</option>
+                    <option value="Tata Nexon EV" data-type="electric">Tata Nexon EV</option>
+                    <option value="MG ZS EV" data-type="electric">MG ZS EV</option>
+                    <option value="Hyundai Kona Electric" data-type="electric">Hyundai Kona Electric</option>
+                    <option value="Mahindra XUV400 EV" data-type="electric">Mahindra XUV400 EV</option>
+                    <option value="Toyota Camry Hybrid" data-type="electric">Toyota Camry Hybrid</option>
+                    <option value="BYD Atto 3" data-type="electric">BYD Atto 3</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label for="totalPrice" data-i18n="booking_total_price">Total Price (₹)</label>
                 <input type="number" id="totalPrice" name="totalPrice" min="0" step="0.01" placeholder="Enter total booking price" required>
+            </div>
+
+            <h3 class="booking-subtitle" data-i18n="verification_title">Document Verification</h3>
+
+            <div class="form-group">
+                <label for="aadharNumber" data-i18n="verification_aadhar_number">Aadhar Number</label>
+                <input type="text" id="aadharNumber" name="aadharNumber" maxlength="12" pattern="\d{12}" placeholder="Enter 12-digit Aadhar number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="aadharUpload" data-i18n="verification_aadhar_upload">Upload Aadhar Card</label>
+                <input type="file" id="aadharUpload" name="aadharUpload" accept="image/*,.pdf" required>
+            </div>
+
+            <div class="form-group">
+                <label for="drivingLicense" data-i18n="verification_dl_number">Driving License Number</label>
+                <input type="text" id="drivingLicense" name="drivingLicense" placeholder="Enter driving license number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="drivingLicenseUpload" data-i18n="verification_dl_upload">Upload Driving License</label>
+                <input type="file" id="drivingLicenseUpload" name="drivingLicenseUpload" accept="image/*,.pdf" required>
             </div>
 
             <div>
@@ -145,6 +181,16 @@
     <script src="./js/payment.js"></script>
 
     <script>
+        const carTypeSelect = document.getElementById('carType');
+        const carModelSelect = document.getElementById('carModel');
+
+        carModelSelect.addEventListener('change', function () {
+            const selectedType = this.selectedOptions[0]?.dataset.type;
+            if (selectedType) {
+                carTypeSelect.value = selectedType;
+            }
+        });
+
         document.getElementById("bookingForm").addEventListener("submit", function (event) {
             event.preventDefault();
 

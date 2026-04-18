@@ -14,13 +14,14 @@
                 <span class="logo-text">QuickRent</span>
             </a>
             <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="cars.html" class="nav-link">Cars</a>
-                <a href="login.html" class="nav-link">Login</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="admin-login.html" class="nav-link">Admin Dashboard</a>             
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin Dashboard</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
             </nav>
-            <a href="contact.html" class="contact-button">Contact Us</a>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
             <button type="button" class="menu-button">
                 <img src="./images/menu icon.jpg" alt="menu-button" class="menu-icon">
                
@@ -31,8 +32,8 @@
    <!--car 1-->
     <div class="feature-container">
         <div class="feature-content">
-            <h2 class="main-title">  Economy Cars (Budget-Friendly, Fuel-Efficient)</h2>
-            <p class="main-description">Best for city commutes and budget-conscious travelers.</p>
+            <h2 class="main-title" data-i18n="cars_economy_title">  Economy Cars (Budget-Friendly, Fuel-Efficient)</h2>
+            <p class="main-description" data-i18n="cars_economy_desc">Best for city commutes and budget-conscious travelers.</p>
         </div>
 
         <div class="feature-grid">
@@ -93,8 +94,8 @@
   <!--car 2-->
   <div class="feature-container">
     <div class="feature-content">
-        <h2 class="main-title">Sedans (Comfortable, Spacious, Good Mileage)</h2>
-        <p class="main-description">Ideal for long drives, family trips, and executive rentals. </p>
+        <h2 class="main-title" data-i18n="cars_sedan_title">Sedans (Comfortable, Spacious, Good Mileage)</h2>
+        <p class="main-description" data-i18n="cars_sedan_desc">Ideal for long drives, family trips, and executive rentals. </p>
     </div>
 
     <div class="feature-grid">
@@ -155,8 +156,8 @@
     <!--car 3-->
     <div class="feature-container">
         <div class="feature-content">
-            <h2 class="main-title">SUVs & Crossovers (Spacious, Off-Road Capable, Comfortable) </h2>
-            <p class="main-description">Perfect for highway travel, hill stations, and group trips.</p>
+            <h2 class="main-title" data-i18n="cars_suv_title">SUVs & Crossovers (Spacious, Off-Road Capable, Comfortable) </h2>
+            <p class="main-description" data-i18n="cars_suv_desc">Perfect for highway travel, hill stations, and group trips.</p>
         </div>
 
         <div class="feature-grid">
@@ -217,8 +218,8 @@
       <!--car 4-->
       <div class="feature-container">
         <div class="feature-content">
-            <h2 class="main-title">Luxury Cars (Premium Comfort & Features)</h2>
-            <p class="main-description">Best for VIP rentals, weddings, and business executives.</p>
+            <h2 class="main-title" data-i18n="cars_luxury_title">Luxury Cars (Premium Comfort & Features)</h2>
+            <p class="main-description" data-i18n="cars_luxury_desc">Best for VIP rentals, weddings, and business executives.</p>
         </div>
 
         <div class="feature-grid">
@@ -279,8 +280,8 @@
         <!--car 5-->
         <div class="feature-container">
             <div class="feature-content">
-                <h2 class="main-title">MPVs (Multi-Purpose Vehicles for Group Travel)</h2>
-                <p class="main-description">Ideal for family vacations, office trips, and large groups.</p>
+                <h2 class="main-title" data-i18n="cars_mpv_title">MPVs (Multi-Purpose Vehicles for Group Travel)</h2>
+                <p class="main-description" data-i18n="cars_mpv_desc">Ideal for family vacations, office trips, and large groups.</p>
             </div>
     
             <div class="feature-grid">
@@ -341,8 +342,8 @@
           <!--car 6-->
           <div class="feature-container">
             <div class="feature-content">
-                <h2 class="main-title">Electric & Hybrid Cars (Eco-Friendly, Modern) </h2>
-                <p class="main-description">Growing demand for rentals due to low running costs and sustainability.</p>
+                <h2 class="main-title" data-i18n="cars_electric_title">Electric & Hybrid Cars (Eco-Friendly, Modern) </h2>
+                <p class="main-description" data-i18n="cars_electric_desc">Growing demand for rentals due to low running costs and sustainability.</p>
             </div>
     
             <div class="feature-grid">
@@ -400,6 +401,7 @@
                     </div>
             </div>
         </div>
+<script src="./js/language.js"></script>
 <script src="./js/chatbot.js"></script>
 </body>
 </html>

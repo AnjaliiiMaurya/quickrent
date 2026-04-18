@@ -14,43 +14,45 @@
                 <span class="logo-text">QuickRent</span>
             </a>
             <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="cars.html" class="nav-link">Cars</a>
-                <a href="login.html" class="nav-link">Login</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="admin-login.html" class="nav-link">Admin</a>             
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="cars.html" class="nav-link" data-i18n="nav_cars">Cars</a>
+                <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+                <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="admin-login.html" class="nav-link" data-i18n="admin_title">Admin Dashboard</a>
+                <button id="languageToggle" class="nav-link language-toggle">हिन्दी</button>             
             </nav>
-            <a href="contact.html" class="contact-button">Contact Us</a>
+            <a href="contact.html" class="contact-button" data-i18n="nav_contact">Contact Us</a>
         </header>
     </div>
 
     <section class="contact-section">
         <div class="contact-container">
-            <h1>Contact Us</h1>
-            <p>Have any questions? We're here to help! Reach out to us for inquiries, support, or feedback.</p>
+            <h1 data-i18n="contact_title">Contact Us</h1>
+            <p data-i18n="contact_desc">Have any questions? We're here to help! Reach out to us for inquiries, support, or feedback.</p>
 
             <div class="contact-info">
                 <div class="info-box">
-                    <h2> Our Office</h2>
-                    <p>Prayagraj, Uttar Pradesh, India</p>
+                    <h2 data-i18n="contact_office_title"> Our Office</h2>
+                    <p data-i18n="contact_office_value">Prayagraj, Uttar Pradesh, India</p>
                 </div>
                 <div class="info-box">
-                    <h2> Call Us</h2>
+                    <h2 data-i18n="contact_call_title"> Call Us</h2>
                     <p>+91 90000 00000</p>
                 </div>
                 <div class="info-box">
-                    <h2> Email Us</h2>
-                    <p>mauryaanjali.003@gmail.com</p>
+                    <h2 data-i18n="contact_email_title"> Email Us</h2>
+                    <p>quickrentbusiness@gmail.com</p>
                 </div>
                 <div class="info-box">
-                    <h2> Working Hours</h2>
-                    <p>Monday - Sunday: 8:00 AM - 10:00 PM</p>
+                    <h2 data-i18n="contact_hours_title"> Working Hours</h2>
+                    <p data-i18n="contact_hours_value">Monday - Sunday: 8:00 AM - 10:00 PM</p>
                 </div>
             </div>
 
             
         </div>
     </section>
+    <script src="./js/language.js"></script>
     <script src="./js/chatbot.js"></script>
 </body>
 </html>

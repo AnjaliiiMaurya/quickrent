@@ -82,7 +82,19 @@ body{
 .nav-link:hover{
     color: var(--link-color);
 }
+button {
+    background: #ffffff;
+    padding: 0px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-size: 1.125rem;
+}
 
+
+button:hover {
+    background: rgb(255, 255, 255);
+}
 .contact-button{
     display: none;
     border: none;

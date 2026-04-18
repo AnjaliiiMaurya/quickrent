@@ -9,61 +9,103 @@
 <body>
     <div class="admin-container">
         <h2>Welcome, Admin!</h2>
-        
         <button onclick="logout()" class="logout-btn">Logout</button>
 
-        <!-- Users List -->
-        <h3>Users List</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Username</th>
-                    <th>Email</th>
-                </tr>
-            </thead>
-            <tbody id="userList">
-                <tr><td colspan="2">Loading users...</td></tr>
-            </tbody>
-        </table>
-
-        <!-- Bookings List -->
-        <h3>All Bookings</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Full Name</th>
-                    <th>Email</th>
-                    <th>Car Model</th>
-                    <th>Pickup</th>
-                    <th>Dropoff</th>
-                    <th>Payment Status</th>
-                </tr>
-            </thead>
-            <tbody id="bookingList">
-                <tr><td colspan="6">Loading bookings...</td></tr>
-            </tbody>
-        </table>
-
-        <!-- Payments List -->
-        <h3>All Payments</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Email</th>
-                    <th>Aadhar Number</th>
-                    <th>Aadhar Image</th>
-                    <th>License Number</th>
-                    <th>License Image</th>
-                    <th>Total Amount Paid</th>
-                </tr>
-            </thead>
-            <tbody id="paymentList">
-                <tr><td colspan="6">Loading payments...</td></tr>
-            </tbody>
-        </table>
+        <h3>All Bookings & Verification</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Car Type</th>
+                        <th>Car Model</th>
+                        <th>Pickup</th>
+                        <th>Dropoff</th>
+                        <th>Pickup Date & Time</th>
+                        <th>Drop-off Date & Time</th>
+                        <th>Payment Status</th>
+                        <th>Total Amount Paid</th>
+                        <th>Aadhar Number</th>
+                        <th>Aadhar Card</th>
+                        <th>DL Number</th>
+                        <th>DL Image</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingList">
+                    <tr><td colspan="14">Loading bookings...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script>
+        function escapeHtml(value) {
+            return String(value ?? "N/A")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatDateTime(value) {
+            if (!value) return "N/A";
+
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "N/A";
+
+            return date.toLocaleString("en-IN", {
+                year: "numeric",
+                month: "short",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+            }).format(Number(value || 0));
+        }
+
+        function formatCarType(value) {
+            const labels = {
+                economy: "Economy",
+                sedan: "Sedan",
+                suv: "SUV",
+                luxury: "Luxury",
+                mpv: "MPV",
+                electric: "Electric"
+            };
+            return labels[String(value || "").toLowerCase()] || value || "N/A";
+        }
+
+        function formatCarModel(value) {
+            const legacyCategoryValues = ["economy", "sedan", "suv", "luxury", "mpv", "electric"];
+            if (legacyCategoryValues.includes(String(value || "").toLowerCase())) {
+                return "Model not captured";
+            }
+            return value || "N/A";
+        }
+
+        function renderDocumentLink(filename, label) {
+            if (!filename) return "N/A";
+            const safeFilename = encodeURIComponent(filename);
+            return `<a href="/uploads/${safeFilename}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+        }
+
+        function findPaymentForBooking(payments, booking) {
+            return payments.find(payment => {
+                const paymentBookingId = typeof payment.bookingId === "object" ? payment.bookingId?._id : payment.bookingId;
+                return paymentBookingId && String(paymentBookingId) === String(booking._id);
+            });
+        }
+
         async function loadAdminDashboard() {
             const admin = localStorage.getItem("admin");
 
@@ -74,57 +116,45 @@
             }
 
             try {
-                const [usersResponse, bookingsResponse, paymentsResponse] = await Promise.all([
-                    fetch("/admin/users"),
+                const [bookingsResponse, paymentsResponse] = await Promise.all([
                     fetch("/admin/bookings"),
                     fetch("/admin/payments")
                 ]);
 
-                if (!usersResponse.ok || !bookingsResponse.ok || !paymentsResponse.ok) {
+                if (!bookingsResponse.ok || !paymentsResponse.ok) {
                     throw new Error("Failed to fetch data");
                 }
 
-                const users = await usersResponse.json();
                 const bookings = await bookingsResponse.json();
                 const payments = await paymentsResponse.json();
 
-                // Populate Users List
-                const userList = document.getElementById("userList");
-                userList.innerHTML = users.length > 0 ? users.map(user => `
-                    <tr><td>${user.username}</td><td>${user.email}</td></tr>
-                `).join("") : `<tr><td colspan="2">No users found.</td></tr>`;
-
-                // Populate Bookings List
                 const bookingList = document.getElementById("bookingList");
-                bookingList.innerHTML = bookings.length > 0 ? bookings.map(booking => `
-                    <tr>
-                        <td>${booking.fullName}</td>
-                        <td>${booking.email}</td>
-                        <td>${booking.carModel}</td>
-                        <td>${booking.pickup}</td>
-                        <td>${booking.dropoff}</td>
-                        <td>${booking.status === "Confirmed" ? "Confirmed ✅" : "Pending ❌"}</td>
-                    </tr>
-                `).join("") : `<tr><td colspan="6">No bookings found.</td></tr>`;
+                bookingList.innerHTML = bookings.length > 0 ? bookings.map(booking => {
+                    const user = booking.userId || {};
+                    const payment = findPaymentForBooking(payments, booking);
+                    const paymentStatus = booking.paymentStatus || payment?.status || "Pending";
+                    const paidAmount = paymentStatus === "Completed" ? (payment?.amount || booking.totalPrice || 0) : 0;
 
-                // Populate Payments List (Only Confirmed Payments)
-                const paymentList = document.getElementById("paymentList");
-                paymentList.innerHTML = payments.length > 0 ? payments.map(payment => `
-                    <tr>
-                        <td>${payment.email}</td>
-                        <td>${payment.aadharNumber}</td>
-                        <td>
-                            <img src="/uploads/${payment.aadharUpload}" alt="Aadhar Image" width="100" 
-                                onerror="this.onerror=null; this.src='placeholder.png';">
-                        </td>
-                        <td>${payment.drivingLicense}</td>
-                        <td>
-                            <img src="/uploads/${payment.drivingLicenseUpload}" alt="License Image" width="100" 
-                                onerror="this.onerror=null; this.src='placeholder.png';">
-                        </td>
-                        <td>₹${payment.amount}</td>
-                    </tr>
-                `).join("") : `<tr><td colspan="6">No confirmed payments yet.</td></tr>`;
+                    return `
+                        <tr>
+                            <td>${escapeHtml(booking.fullName)}</td>
+                            <td>${escapeHtml(booking.email)}</td>
+                            <td>${escapeHtml(user.username)}</td>
+                            <td>${escapeHtml(formatCarType(booking.carType))}</td>
+                            <td>${escapeHtml(formatCarModel(booking.carModel))}</td>
+                            <td>${escapeHtml(booking.pickup)}</td>
+                            <td>${escapeHtml(booking.dropoff)}</td>
+                            <td>${formatDateTime(booking.pickupDate)}</td>
+                            <td>${formatDateTime(booking.dropoffDate)}</td>
+                            <td>${escapeHtml(paymentStatus)}</td>
+                            <td>${formatCurrency(paidAmount)}</td>
+                            <td>${escapeHtml(user.aadharNumber)}</td>
+                            <td>${renderDocumentLink(user.aadharUpload, "View Aadhar")}</td>
+                            <td>${escapeHtml(user.drivingLicense)}</td>
+                            <td>${renderDocumentLink(user.drivingLicenseUpload, "View DL")}</td>
+                        </tr>
+                    `;
+                }).join("") : `<tr><td colspan="14">No bookings found.</td></tr>`;
 
             } catch (error) {
                 console.error("Error loading admin data:", error);
