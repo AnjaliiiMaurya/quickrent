@@ -39,6 +39,13 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "Final project2", "index.html"));
 });
 
+const fs = require("fs");
+
+// Ensure uploads directory exists to prevent Render 502 HTML crash on file upload
+if (!fs.existsSync(path.join(__dirname, "uploads"))) {
+    fs.mkdirSync(path.join(__dirname, "uploads"));
+}
+
 // Multer Storage for File Uploads
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, "uploads/"),
